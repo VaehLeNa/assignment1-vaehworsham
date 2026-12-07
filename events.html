@@ -5,276 +5,375 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
     <title>BSU Events | Mount St. Joseph University</title>
+
     <link rel="stylesheet" href="style.css">
 </head>
 
 <body>
 
-    <header>
-        <h1>Black Student Union</h1>
+<header>
+    <h1>Black Student Union</h1>
 
-        <img src="BSU logo pt4.png"
-             alt="Black Student Union logo"
-             width="300"
-             height="300">
+    <img src="BSU logo pt4.png"
+         alt="Black Student Union logo"
+         width="300"
+         height="300">
 
-        <p>Building community, connection, and belonging on campus.</p>
+    <p>Building community, connection, and belonging on campus.</p>
 
-        <nav>
-            <a href="index.html">Home</a>
-            <a href="about.html">About Us</a>
-            <a href="events.html">Events</a>
-        </nav>
-    </header>
+    <nav aria-label="Main navigation">
+        <a href="index.html">Home</a>
+        <a href="about.html">About Us</a>
+        <a href="events.html">Events</a>
+    </nav>
+</header>
 
-    <main class="events-main">
 
-        <section class="events-intro">
-            <h2>Upcoming BSU Events</h2>
+<main class="events-main">
 
-            <h3>Spring 2027 | January – April</h3>
+    <!-- EVENTS INTRODUCTION -->
+    <section class="events-intro">
 
-            <p>
-                From cultural experiences and social gatherings to
-                campus involvement and friendly competition, there's
-                always something happening with BSU.
-                Explore our upcoming events and find a way to get involved!
-            </p>
-        </section>
+        <h2>Upcoming BSU Events</h2>
 
-        <!-- Event Category Filter -->
-        <section class="event-filter">
-            <h2>Explore Events</h2>
+        <h3>Spring 2027 | January – April</h3>
 
-            <p>Choose a category to find events that interest you.</p>
+        <p>
+            From cultural experiences and social gatherings to
+            campus involvement and friendly competition, there's
+            always something happening with BSU.
+            Explore our upcoming events and find a way to get involved!
+        </p>
 
-            <div class="filter-buttons">
-                <button class="filter-btn active" data-filter="all">
-                    All Events
-                </button>
+    </section>
 
-                <button class="filter-btn" data-filter="cultural">
-                    Cultural
-                </button>
 
-                <button class="filter-btn" data-filter="social">
-                    Social
-                </button>
+    <!-- EVENT CATEGORY FILTER -->
+    <section class="event-filter">
 
-                <button class="filter-btn" data-filter="athletics">
-                    Athletics
-                </button>
+        <h2>Explore Events</h2>
 
-                <button class="filter-btn" data-filter="recreation">
-                    Recreation
-                </button>
-            </div>
+        <p>Choose a category to find events that interest you.</p>
 
-            <p id="event-count" aria-live="polite">
-                Showing 7 events
-            </p>
-        </section>
+        <div class="filter-buttons">
 
-        <!-- JANUARY -->
-        <section class="month-section">
-            <h2>January 2027</h2>
+            <button class="filter-btn active"
+                    data-filter="all"
+                    aria-pressed="true">
+                All Events
+            </button>
 
-            <div class="event-grid">
+            <button class="filter-btn"
+                    data-filter="cultural"
+                    aria-pressed="false">
+                Cultural
+            </button>
 
-                <article class="event-card" data-category="social">
-                    <span class="event-status">Scheduled</span>
+            <button class="filter-btn"
+                    data-filter="social"
+                    aria-pressed="false">
+                Social
+            </button>
 
-                    <p class="event-category">Social & Personal Growth</p>
+            <button class="filter-btn"
+                    data-filter="athletics"
+                    aria-pressed="false">
+                Athletics
+            </button>
 
-                    <h3>Vision Board w/ Katrice</h3>
+            <button class="filter-btn"
+                    data-filter="recreation"
+                    aria-pressed="false">
+                Recreation
+            </button>
 
-                    <p>
-                        Start the new year with intention! Join BSU
-                        and Katrice for a creative vision board
-                        experience focused on personal goals,
-                        aspirations, and the year ahead.
-                    </p>
+        </div>
 
-                    <p class="event-details">
-                        <strong>Date:</strong> January 19, 2027
-                    </p>
+        <p id="event-count" aria-live="polite">
+            Showing 8 events
+        </p>
 
-                    <p class="event-details">
-                        <strong>Location:</strong> Molloy Room
-                    </p>
-                </article>
+    </section>
 
-                <article class="event-card" data-category="athletics">
-                    <span class="event-status tba">Date TBD</span>
 
-                    <p class="event-category">Athletics & Campus Support</p>
+    <!-- JANUARY 2027 -->
+    <section class="month-section">
 
-                    <h3>Track & Field Support</h3>
+        <h2>January 2027</h2>
 
-                    <p>
-                        Come together with BSU to show support for
-                        our Mount student-athletes and celebrate
-                        their dedication and hard work.
-                    </p>
+        <div class="event-grid">
 
-                    <p class="event-details">
-                        <strong>Date:</strong> To Be Determined
-                    </p>
+            <article class="event-card" data-category="social">
 
-                    <p class="event-details">
-                        <strong>Location:</strong> Joe Lions Grill
-                    </p>
-                </article>
+                <span class="event-status">Scheduled</span>
 
-            </div>
-        </section>
+                <p class="event-category">
+                    Social & Personal Growth
+                </p>
 
-        <!-- FEBRUARY -->
-        <section class="month-section">
-            <h2>February 2027</h2>
+                <h3>Vision Board w/ Katrice</h3>
 
-            <div class="event-grid">
+                <p>
+                    Start the new year with intention! Join BSU
+                    and Katrice for a creative vision board
+                    experience focused on personal goals,
+                    aspirations, and the year ahead.
+                </p>
 
-                <article class="event-card" data-category="cultural">
-                    <span class="event-status">Scheduled</span>
+                <p class="event-details">
+                    <strong>Date:</strong> January 19, 2027
+                </p>
 
-                    <p class="event-category">Culture & Entrepreneurship</p>
+                <p class="event-details">
+                    <strong>Location:</strong> Molloy Room
+                </p>
 
-                    <h3>Black Vendors Day</h3>
+            </article>
 
-                    <p>
-                        Celebrate entrepreneurship, creativity,
-                        and community by supporting Black-owned
-                        businesses and connecting with local vendors.
-                    </p>
 
-                    <p class="event-details">
-                        <strong>Date:</strong> February 5, 2027
-                    </p>
+            <article class="event-card" data-category="athletics">
 
-                    <p class="event-details">
-                        <strong>Location:</strong> Seton Lobby
-                    </p>
+                <span class="event-status tba">Date TBD</span>
 
-                    <p class="event-details">
-                        <strong>Coordinators:</strong> Nevaeh & Dre
-                    </p>
-                </article>
-
-                <article class="event-card" data-category="social">
-                    <span class="event-status">Scheduled</span>
-
-                    <p class="event-category">Food & Fellowship</p>
-
-                    <h3>Soul Food Social</h3>
-
-                    <p>
-                        Bring students together over food, fellowship,
-                        and meaningful connections while celebrating
-                        culture and community.
-                    
-                    </p>
+                <p class="event-category">
+                    Athletics & Campus Support
+                </p>
 
-                    <p class="event-details">
-                        <strong>Date:</strong> February 26, 2027
-                    </p>
+                <h3>Track & Field Support</h3>
 
-                    <p class="event-details">
-                        <strong>Location:</strong> Molloy Room
-                    </p>
+                <p>
+                    Come together with BSU to show support for
+                    our Mount student-athletes and celebrate
+                    their dedication and hard work.
+                </p>
 
-                    <p class="event-details">
-            
-                    </p>
-                </article>
+                <p class="event-details">
+                    <strong>Date:</strong> To Be Determined
+                </p>
 
-                <article class="event-card" data-category="athletics">
-                    <span class="event-status tba">Date TBD</span>
+                <p class="event-details">
+                    <strong>Location:</strong> Joe Lions Grill
+                </p>
 
-                    <p class="event-category">Athletics & Campus Support</p>
+            </article>
 
-                    <h3>Men's Basketball Support</h3>
+        </div>
 
-                    <p>
-                        Show up and support the Mount men's basketball
-                        team as BSU comes together to cheer on our
-                        student-athletes.
-                    </p>
+    </section>
 
-                    <p class="event-details">
-                        <strong>Date:</strong> To Be Determined
-                    </p>
 
-                    <p class="event-details">
-                        <strong>Location:</strong> Harrington Gym
-                    </p>
-                </article>
+    <!-- FEBRUARY 2027 -->
+    <section class="month-section">
 
-            </div>
-        </section>
+        <h2>February 2027</h2>
 
-        <!-- MARCH -->
-        <section class="month-section">
-            <h2>March 2027</h2>
+        <div class="event-grid">
 
-            <div class="event-grid">
+            <article class="event-card" data-category="cultural">
 
-                <article class="event-card" data-category="recreation">
-                    <span class="event-status">Scheduled</span>
+                <span class="event-status">Scheduled</span>
 
-                    <p class="event-category">Recreation & Competition</p>
+                <p class="event-category">
+                    Culture & Entrepreneurship
+                </p>
 
-                    <h3>Kickball Tournament</h3>
+                <h3>Black Vendors Day</h3>
 
-                    <p>
-                        Bring your competitive spirit! Join BSU
-                        for a fun-filled kickball tournament centered
-                        on teamwork, friendly competition, and
-                        campus connection.
-                    </p>
+                <p>
+                    Celebrate entrepreneurship, creativity,
+                    and community by supporting Black-owned
+                    businesses and connecting with local vendors.
+                </p>
 
-                    <p class="event-details">
-                        <strong>Date:</strong> March 12, 2027
-                    </p>
+                <p class="event-details">
+                    <strong>Date:</strong> February 5, 2027
+                </p>
 
-                    <p class="event-details">
-                        <strong>Location:</strong> Fieldhouse
-                    </p>
-                </article>
+                <p class="event-details">
+                    <strong>Location:</strong> Seton Lobby
+                </p>
 
-            </div>
-        </section>
+                <p class="event-details">
+                    <strong>Coordinators:</strong> Nevaeh & Dre
+                </p>
 
-        <!-- APRIL -->
-        <section class="month-section">
-            <h2>April 2027</h2>
-<div class="event-card" data-category="social">
-    <span class="event-status">Scheduled</span>
-    <h3>Sip and Paint</h3>
-    <p>Close out the semester with a creative gathering celebrating artistic expression, creativity, and community through art. Additional event details are still being finalized.</p>
-    <p class="event-details"><strong>Date:</strong> April 27, 2027</p>
-    <p class="event-details"><strong>Location:</strong> Molloy Room</p>
-</div><div class="event-card" data-category="cultural">
-    <span class="event-status">Date TBD</span>
-    <h3>Multicultural Graduation Celebration</h3>
-    <p>Celebrate the achievements, cultural backgrounds, and experiences of graduating students through a special celebration recognizing the diversity and contributions of the Mount community. Hosted by BSU in partnership with Mount St. Joseph University.</p>
-    <p class="event-details"><strong>Date:</strong> TBD</p>
-    <p class="event-details"><strong>Location:</strong> Theater Lobby</p>
-</div>
-                    </p>
-                </article>
+            </article>
 
-            </div>
-        </section>
 
-    </main>
+            <article class="event-card" data-category="social">
 
-    <footer>
-        <p>&copy; 2026 Black Student Union | Mount St. Joseph University</p>
-    </footer>
+                <span class="event-status">Scheduled</span>
 
-    <script src="script.js"></script>
+                <p class="event-category">
+                    Food & Fellowship
+                </p>
+
+                <h3>Soul Food Social</h3>
+
+                <p>
+                    Bring students together over food, fellowship,
+                    and meaningful connections while celebrating
+                    culture and community.
+                </p>
+
+                <p class="event-details">
+                    <strong>Date:</strong> February 26, 2027
+                </p>
+
+                <p class="event-details">
+                    <strong>Location:</strong> Molloy Room
+                </p>
+
+            </article>
+
+
+            <article class="event-card" data-category="athletics">
+
+                <span class="event-status tba">Date TBD</span>
+
+                <p class="event-category">
+                    Athletics & Campus Support
+                </p>
+
+                <h3>Men's Basketball Support</h3>
+
+                <p>
+                    Show up and support the Mount men's basketball
+                    team as BSU comes together to cheer on our
+                    student-athletes.
+                </p>
+
+                <p class="event-details">
+                    <strong>Date:</strong> To Be Determined
+                </p>
+
+                <p class="event-details">
+                    <strong>Location:</strong> Harrington Gym
+                </p>
+
+            </article>
+
+        </div>
+
+    </section>
+
+
+    <!-- MARCH 2027 -->
+    <section class="month-section">
+
+        <h2>March 2027</h2>
+
+        <div class="event-grid">
+
+            <article class="event-card" data-category="recreation">
+
+                <span class="event-status">Scheduled</span>
+
+                <p class="event-category">
+                    Recreation & Competition
+                </p>
+
+                <h3>Kickball Tournament</h3>
+
+                <p>
+                    Bring your competitive spirit! Join BSU
+                    for a fun-filled kickball tournament centered
+                    on teamwork, friendly competition, and
+                    campus connection.
+                </p>
+
+                <p class="event-details">
+                    <strong>Date:</strong> March 12, 2027
+                </p>
+
+                <p class="event-details">
+                    <strong>Location:</strong> Fieldhouse
+                </p>
+
+            </article>
+
+        </div>
+
+    </section>
+
+
+    <!-- APRIL 2027 -->
+    <section class="month-section">
+
+        <h2>April 2027</h2>
+
+        <div class="event-grid">
+
+            <article class="event-card" data-category="social">
+
+                <span class="event-status">Scheduled</span>
+
+                <p class="event-category">
+                    Creativity & Community
+                </p>
+
+                <h3>Sip and Paint</h3>
+
+                <p>
+                    Close out the semester with a creative gathering
+                    celebrating artistic expression, creativity,
+                    and community through art.
+                </p>
+
+                <p class="event-details">
+                    <strong>Date:</strong> April 27, 2027
+                </p>
+
+                <p class="event-details">
+                    <strong>Location:</strong> Molloy Room
+                </p>
+
+            </article>
+
+
+            <article class="event-card" data-category="cultural">
+
+                <span class="event-status tba">Date TBD</span>
+
+                <p class="event-category">
+                    Culture & Celebration
+                </p>
+
+                <h3>Multicultural Graduation Celebration</h3>
+
+                <p>
+                    Celebrate the achievements, cultural backgrounds,
+                    and experiences of graduating students through
+                    a special celebration recognizing the diversity
+                    and contributions of the Mount community.
+                </p>
+
+                <p class="event-details">
+                    <strong>Date:</strong> To Be Determined
+                </p>
+
+                <p class="event-details">
+                    <strong>Location:</strong> Theater Lobby
+                </p>
+
+            </article>
+
+        </div>
+
+    </section>
+
+</main>
+
+
+<footer>
+    <p>&copy; 2026 Black Student Union | Mount St. Joseph University</p>
+    <p>Culture. Connection. Community. Belonging.</p>
+</footer>
+
+
+<script src="script.js"></script>
 
 </body>
 </html>
