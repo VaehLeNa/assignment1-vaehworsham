@@ -1,63 +1,104 @@
 
-// Select all filter buttons and event cards
+// =================================
+// SELECT HTML ELEMENTS
+// =================================
+
 const filterButtons = document.querySelectorAll(".filter-btn");
 const eventCards = document.querySelectorAll(".event-card");
 const monthSections = document.querySelectorAll(".month-section");
 const eventCount = document.querySelector("#event-count");
 
-// Listen for clicks on each filter button
+
+// =================================
+// FILTER EVENTS
+// =================================
+
+function filterEvents(selectedCategory) {
+
+    // Track the number of visible events
+    let visibleEvents = 0;
+
+
+    // Update active filter button
+    filterButtons.forEach(function(button) {
+
+        const isActive =
+            button.dataset.filter === selectedCategory;
+
+        button.classList.toggle("active", isActive);
+
+        button.setAttribute(
+            "aria-pressed",
+            isActive ? "true" : "false"
+        );
+
+    });
+
+
+    // Show or hide event cards
+    eventCards.forEach(function(card) {
+
+        const eventCategory = card.dataset.category;
+
+        const shouldShow =
+            selectedCategory === "all" ||
+            selectedCategory === eventCategory;
+
+        card.classList.toggle("hidden", !shouldShow);
+
+        if (shouldShow) {
+            visibleEvents++;
+        }
+
+    });
+
+
+    // Hide months without matching events
+    monthSections.forEach(function(month) {
+
+        const visibleCards = month.querySelectorAll(
+            ".event-card:not(.hidden)"
+        );
+
+        month.classList.toggle(
+            "hidden",
+            visibleCards.length === 0
+        );
+
+    });
+
+
+    // Update event count
+    if (eventCount) {
+
+        eventCount.textContent =
+            "Showing " + visibleEvents +
+            (visibleEvents === 1 ? " event" : " events");
+
+    }
+
+}
+
+
+// =================================
+// EVENT LISTENERS
+// =================================
+
 filterButtons.forEach(function(button) {
 
     button.addEventListener("click", function() {
 
-        // Get the selected category
         const selectedCategory = button.dataset.filter;
 
-        // Update active button styling
-        filterButtons.forEach(function(btn) {
-            btn.classList.remove("active");
-        });
-
-        button.classList.add("active");
-
-        // Track how many events are displayed
-        let visibleEvents = 0;
-
-        // Show or hide event cards
-        eventCards.forEach(function(card) {
-
-            const eventCategory = card.dataset.category;
-
-            if (
-                selectedCategory === "all" ||
-                selectedCategory === eventCategory
-            ) {
-                card.classList.remove("hidden");
-                visibleEvents++;
-            } else {
-                card.classList.add("hidden");
-            }
-
-        });
-
-        // Hide months that have no matching events
-        monthSections.forEach(function(month) {
-
-            const visibleCards = month.querySelectorAll(
-                ".event-card:not(.hidden)"
-            );
-
-            month.classList.toggle(
-                "hidden",
-                visibleCards.length === 0
-            );
-
-        });
-
-        // Update the number of displayed events
-        eventCount.textContent =
-            "Showing " + visibleEvents + " events";
+        filterEvents(selectedCategory);
 
     });
 
 });
+
+
+// =================================
+// INITIALIZE EVENT COUNT
+// =================================
+
+filterEvents("all");
