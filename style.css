@@ -1,7 +1,7 @@
 
-/* ==============================
+/* =================================
    GENERAL PAGE STYLING
-============================== */
+================================= */
 
 * {
     box-sizing: border-box;
@@ -9,7 +9,7 @@
 
 html {
     scroll-behavior: smooth;
-    scroll-padding-top: 190px;
+    scroll-padding-top: 210px;
 }
 
 body {
@@ -20,13 +20,19 @@ body {
     color: #222;
 }
 
-/* ==============================
+img {
+    max-width: 100%;
+    height: auto;
+}
+
+/* =================================
    HEADER
-============================== */
+================================= */
 
 header {
     position: fixed;
     top: 0;
+    left: 0;
     width: 100%;
     background-color: #000;
     color: white;
@@ -55,11 +61,16 @@ header p {
     font-size: 14px;
 }
 
-/* ==============================
+/* =================================
    NAVIGATION
-============================== */
+================================= */
 
 nav {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
     margin: 8px 0 5px;
 }
 
@@ -67,8 +78,7 @@ nav a {
     display: inline-block;
     color: white;
     text-decoration: none;
-    margin: 0 8px;
-    padding: 7px 12px;
+    padding: 7px 14px;
     border-radius: 5px;
     transition: background-color 0.3s ease;
 }
@@ -77,9 +87,16 @@ nav a:hover {
     background-color: #555;
 }
 
-/* ==============================
+nav a:focus-visible,
+.button:focus-visible,
+.filter-btn:focus-visible {
+    outline: 3px solid #888;
+    outline-offset: 3px;
+}
+
+/* =================================
    MAIN CONTENT
-============================== */
+================================= */
 
 main {
     min-height: 100vh;
@@ -89,10 +106,6 @@ main {
     align-items: center;
     flex-direction: column;
 }
-
-/* ==============================
-   CONTENT SECTIONS
-============================== */
 
 section {
     width: 100%;
@@ -124,9 +137,9 @@ section p {
     margin: 0 auto 20px;
 }
 
-/* ==============================
+/* =================================
    BUTTONS
-============================== */
+================================= */
 
 .button {
     display: inline-block;
@@ -146,9 +159,9 @@ section p {
     transform: translateY(-2px);
 }
 
-/* ==============================
+/* =================================
    FOOTER
-============================== */
+================================= */
 
 footer {
     background-color: #000;
@@ -162,51 +175,9 @@ footer p {
     font-size: 14px;
 }
 
-/* ==============================
-   MOBILE RESPONSIVENESS
-============================== */
-
-@media screen and (max-width: 600px) {
-
-    header h1 {
-        font-size: 21px;
-    }
-
-    header img {
-        width: 65px;
-        height: 65px;
-    }
-
-    header p {
-        font-size: 12px;
-    }
-
-    nav a {
-        margin: 2px;
-        padding: 6px 9px;
-        font-size: 14px;
-    }
-
-    main {
-        padding: 195px 15px 40px;
-    }
-
-    section {
-        padding: 25px 18px;
-    }
-
-    section h2 {
-        font-size: 24px;
-    }
-
-    section p {
-        font-size: 15px;
-    }
-}
-
-/* ==============================
+/* =================================
    BSU EVENTS PAGE
-============================== */
+================================= */
 
 .events-main {
     width: 100%;
@@ -228,13 +199,12 @@ footer p {
     color: #ddd;
 }
 
-.events-filter {
-    width: 100%;
-}
-
-/* EVENT FILTER */
+/* =================================
+   EVENT FILTER
+================================= */
 
 .event-filter {
+    width: 100%;
     background-color: transparent;
     box-shadow: none;
     padding: 20px;
@@ -243,6 +213,7 @@ footer p {
 .filter-buttons {
     display: flex;
     justify-content: center;
+    align-items: center;
     flex-wrap: wrap;
     gap: 10px;
     margin: 20px 0;
@@ -270,7 +241,9 @@ footer p {
     color: #555;
 }
 
-/* MONTH SECTIONS */
+/* =================================
+   MONTH SECTIONS
+================================= */
 
 .month-section {
     width: 100%;
@@ -287,7 +260,9 @@ footer p {
     padding-bottom: 10px;
 }
 
-/* EVENT CARDS */
+/* =================================
+   EVENT CARDS
+================================= */
 
 .event-grid {
     display: grid;
@@ -304,6 +279,7 @@ footer p {
     transition: transform 0.3s ease;
     margin: 0;
     width: 100%;
+    min-width: 0;
 }
 
 .event-card:hover {
@@ -348,22 +324,88 @@ footer p {
     font-size: 14px;
 }
 
-/* FILTERED EVENTS */
+/* =================================
+   JAVASCRIPT EVENT FILTERING
+================================= */
 
-.event-card.hidden {
-    display: none;
-}
-
+.event-card.hidden,
 .month-section.hidden {
-    display: none;
+    display: none !important;
 }
 
-/* MOBILE RESPONSIVENESS */
+/* =================================
+   TABLET RESPONSIVENESS
+================================= */
+
+@media screen and (max-width: 900px) {
+
+    main {
+        padding-left: 25px;
+        padding-right: 25px;
+    }
+
+    .event-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 15px;
+    }
+
+    section {
+        padding: 30px 22px;
+    }
+}
+
+/* =================================
+   MOBILE RESPONSIVENESS
+================================= */
 
 @media screen and (max-width: 650px) {
 
+    html {
+        scroll-padding-top: 190px;
+    }
+
+    header {
+        padding: 6px 10px;
+    }
+
+    header h1 {
+        font-size: 21px;
+    }
+
+    header img {
+        width: 65px;
+        height: 65px;
+    }
+
+    header p {
+        font-size: 12px;
+    }
+
+    nav {
+        gap: 3px;
+    }
+
+    nav a {
+        margin: 2px;
+        padding: 6px 9px;
+        font-size: 14px;
+    }
+
+    main,
     .events-main {
         padding: 195px 15px 40px;
+    }
+
+    section {
+        padding: 25px 18px;
+    }
+
+    section h2 {
+        font-size: 24px;
+    }
+
+    section p {
+        font-size: 15px;
     }
 
     .event-grid {
@@ -386,5 +428,39 @@ footer p {
     .event-card {
         padding: 20px;
     }
+
+    footer {
+        padding: 18px 12px;
+    }
 }
 
+/* =================================
+   EXTRA SMALL SCREENS
+================================= */
+
+@media screen and (max-width: 380px) {
+
+    header h1 {
+        font-size: 18px;
+    }
+
+    nav a {
+        font-size: 12px;
+        padding: 5px 8px;
+    }
+
+    main,
+    .events-main {
+        padding-left: 10px;
+        padding-right: 10px;
+    }
+
+    .filter-buttons {
+        gap: 6px;
+    }
+
+    .filter-btn {
+        padding: 8px 10px;
+        font-size: 12px;
+    }
+}
