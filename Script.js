@@ -15,9 +15,7 @@ const eventCount = document.querySelector("#event-count");
 
 function filterEvents(selectedCategory) {
 
-    // Track the number of visible events
     let visibleEvents = 0;
-
 
     // Update active filter button
     filterButtons.forEach(function(button) {
@@ -38,7 +36,8 @@ function filterEvents(selectedCategory) {
     // Show or hide event cards
     eventCards.forEach(function(card) {
 
-        const eventCategory = card.dataset.category;
+        const eventCategory =
+            card.dataset.category;
 
         const shouldShow =
             selectedCategory === "all" ||
@@ -88,7 +87,8 @@ filterButtons.forEach(function(button) {
 
     button.addEventListener("click", function() {
 
-        const selectedCategory = button.dataset.filter;
+        const selectedCategory =
+            button.dataset.filter;
 
         filterEvents(selectedCategory);
 
@@ -102,3 +102,4 @@ filterButtons.forEach(function(button) {
 // =================================
 
 filterEvents("all");
+
