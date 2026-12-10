@@ -9,7 +9,7 @@
 
 html {
     scroll-behavior: smooth;
-    scroll-padding-top: 210px;
+    scroll-padding-top: 180px;
 }
 
 body {
@@ -38,28 +38,28 @@ header {
     background-color: #000;
     color: white;
     text-align: center;
-    padding: 8px 15px;
+    padding: 6px 15px;
     box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
     z-index: 1000;
 }
 
 header h1 {
     margin: 2px 0;
-    font-size: 26px;
+    font-size: 23px;
     letter-spacing: 1px;
 }
 
 header img {
-    width: 80px;
-    height: 80px;
+    width: 65px;
+    height: 65px;
     display: block;
-    margin: 5px auto;
+    margin: 3px auto;
     object-fit: contain;
 }
 
 header p {
-    margin: 2px 0 8px;
-    font-size: 14px;
+    margin: 2px 0 5px;
+    font-size: 13px;
 }
 
 
@@ -72,15 +72,15 @@ nav {
     justify-content: center;
     align-items: center;
     flex-wrap: wrap;
-    gap: 8px;
-    margin: 8px 0 5px;
+    gap: 7px;
+    margin: 5px 0 2px;
 }
 
 nav a {
     display: inline-block;
     color: white;
     text-decoration: none;
-    padding: 7px 14px;
+    padding: 5px 13px;
     border-radius: 5px;
     transition: background-color 0.3s ease;
 }
@@ -103,7 +103,7 @@ nav a:focus-visible,
 
 main {
     min-height: 100vh;
-    padding: 220px 20px 60px;
+    padding: 190px 20px 60px;
     display: flex;
     justify-content: center;
     align-items: center;
@@ -246,7 +246,7 @@ footer p {
 
 .events-main {
     width: 100%;
-    padding-top: 220px;
+    padding-top: 190px;
 }
 
 .events-intro {
@@ -431,39 +431,41 @@ footer p {
 @media screen and (max-width: 650px) {
 
     html {
-        scroll-padding-top: 190px;
+        scroll-padding-top: 165px;
     }
 
     header {
-        padding: 6px 10px;
+        padding: 5px 10px;
     }
 
     header h1 {
-        font-size: 21px;
+        font-size: 20px;
     }
 
     header img {
-        width: 65px;
-        height: 65px;
+        width: 52px;
+        height: 52px;
     }
 
     header p {
         font-size: 12px;
+        margin-bottom: 3px;
     }
 
     nav {
         gap: 3px;
+        margin-top: 3px;
     }
 
     nav a {
         margin: 2px;
-        padding: 6px 9px;
-        font-size: 14px;
+        padding: 5px 9px;
+        font-size: 13px;
     }
 
     main,
     .events-main {
-        padding: 195px 15px 40px;
+        padding: 170px 15px 40px;
     }
 
     section {
@@ -520,6 +522,10 @@ footer p {
         font-size: 18px;
     }
 
+    header p {
+        font-size: 11px;
+    }
+
     nav a {
         font-size: 12px;
         padding: 5px 8px;
@@ -540,3 +546,4 @@ footer p {
         font-size: 12px;
     }
 }
+
