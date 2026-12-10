@@ -1,105 +1,57 @@
 
-// =================================
-// SELECT HTML ELEMENTS
-// =================================
+document.addEventListener("DOMContentLoaded", function () {
 
-const filterButtons = document.querySelectorAll(".filter-btn");
-const eventCards = document.querySelectorAll(".event-card");
-const monthSections = document.querySelectorAll(".month-section");
-const eventCount = document.querySelector("#event-count");
+    const filterButtons = document.querySelectorAll(".filter-btn");
+    const eventCards = document.querySelectorAll(".event-card");
+    const monthSections = document.querySelectorAll(".month-section");
+    const eventCount = document.querySelector("#event-count");
 
+    function filterEvents(selectedCategory) {
 
-// =================================
-// FILTER EVENTS
-// =================================
+        let visibleEvents = 0;
 
-function filterEvents(selectedCategory) {
+        filterButtons.forEach(function (button) {
+            const isActive = button.dataset.filter === selectedCategory;
 
-    let visibleEvents = 0;
+            button.classList.toggle("active", isActive);
+            button.setAttribute("aria-pressed", isActive ? "true" : "false");
+        });
 
-    // Update active filter button
-    filterButtons.forEach(function(button) {
+        eventCards.forEach(function (card) {
+            const eventCategory = card.dataset.category;
 
-        const isActive =
-            button.dataset.filter === selectedCategory;
+            const shouldShow =
+                selectedCategory === "all" ||
+                selectedCategory === eventCategory;
 
-        button.classList.toggle("active", isActive);
+            card.classList.toggle("hidden", !shouldShow);
 
-        button.setAttribute(
-            "aria-pressed",
-            isActive ? "true" : "false"
-        );
+            if (shouldShow) {
+                visibleEvents++;
+            }
+        });
 
-    });
+        monthSections.forEach(function (month) {
+            const visibleCards = month.querySelectorAll(
+                ".event-card:not(.hidden)"
+            );
 
+            month.classList.toggle("hidden", visibleCards.length === 0);
+        });
 
-    // Show or hide event cards
-    eventCards.forEach(function(card) {
-
-        const eventCategory =
-            card.dataset.category;
-
-        const shouldShow =
-            selectedCategory === "all" ||
-            selectedCategory === eventCategory;
-
-        card.classList.toggle("hidden", !shouldShow);
-
-        if (shouldShow) {
-            visibleEvents++;
+        if (eventCount) {
+            eventCount.textContent =
+                "Showing " + visibleEvents +
+                (visibleEvents === 1 ? " event" : " events");
         }
-
-    });
-
-
-    // Hide months without matching events
-    monthSections.forEach(function(month) {
-
-        const visibleCards = month.querySelectorAll(
-            ".event-card:not(.hidden)"
-        );
-
-        month.classList.toggle(
-            "hidden",
-            visibleCards.length === 0
-        );
-
-    });
-
-
-    // Update event count
-    if (eventCount) {
-
-        eventCount.textContent =
-            "Showing " + visibleEvents +
-            (visibleEvents === 1 ? " event" : " events");
-
     }
 
-}
-
-
-// =================================
-// EVENT LISTENERS
-// =================================
-
-filterButtons.forEach(function(button) {
-
-    button.addEventListener("click", function() {
-
-        const selectedCategory =
-            button.dataset.filter;
-
-        filterEvents(selectedCategory);
-
+    filterButtons.forEach(function (button) {
+        button.addEventListener("click", function () {
+            filterEvents(button.dataset.filter);
+        });
     });
 
+    filterEvents("all");
+
 });
-
-
-// =================================
-// INITIALIZE EVENT COUNT
-// =================================
-
-filterEvents("all");
-
